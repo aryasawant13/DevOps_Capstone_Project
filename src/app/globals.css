@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #0A0F1E;
+  --navy-light: #1A2038;
+  --electric: #4FA3FF;
+  --amber: #F5A623;
+  --danger: #E63946;
+  --surface: #111827;
+  --surface-light: #1E293B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--navy);
+  color: #E2E8F0;
+  font-family: 'Sora', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric);
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(79, 163, 255, 0.1);
+  border-radius: 16px;
+}
+
+.glass-card:hover {
+  border-color: rgba(79, 163, 255, 0.25);
+  box-shadow: 0 0 30px rgba(79, 163, 255, 0.05);
+}
+
+/* Pulsing status dots */
+@keyframes pulse-green {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes pulse-amber {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 166, 35, 0);
+  }
+}
+
+@keyframes pulse-red {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(230, 57, 70, 0);
+  }
+}
+
+@keyframes pulse-blue {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 163, 255, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(79, 163, 255, 0);
+  }
+}
+
+.pulse-green {
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+.pulse-amber {
+  animation: pulse-amber 2s ease-in-out infinite;
+}
+
+.pulse-red {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+.pulse-blue {
+  animation: pulse-blue 2s ease-in-out infinite;
+}
+
+/* Glow effects */
+.glow-electric {
+  box-shadow: 0 0 15px rgba(79, 163, 255, 0.15), 0 0 30px rgba(79, 163, 255, 0.05);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(79, 163, 255, 0.5);
+}
+
+/* Flight path animation */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Countdown mono font */
+.mono-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Grid pattern background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(79, 163, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 163, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: #0A0F1E !important;
+  font-family: 'Sora', sans-serif !important;
+}
+
+.map-light .leaflet-container,
+.map-light.leaflet-container {
+  background: #F0F4F8 !important;
+}
+
+.leaflet-control-zoom a {
+  background: #1A2038 !important;
+  color: #4FA3FF !important;
+  border-color: rgba(79, 163, 255, 0.2) !important;
+}
+
+.map-light .leaflet-control-zoom a {
+  background: #FFFFFF !important;
+  color: #2563EB !important;
+  border-color: #E2E8F0 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #1A2038 !important;
+  color: #E2E8F0 !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(79, 163, 255, 0.2);
+}
+
+.leaflet-popup-tip {
+  background: #1A2038 !important;
+}
+
+.map-light .leaflet-popup-content-wrapper {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 1px solid #E2E8F0;
+}
+
+.map-light .leaflet-popup-tip {
+  background: #FFFFFF !important;
+}
+
+/* Notification slide-in */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* Radar sweep for boarding status */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
